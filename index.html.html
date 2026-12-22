@@ -1,0 +1,680 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rajeshwor Moirangthem | Student Portfolio</title>
+
+<style>
+
+/* GENERAL SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f0f4fa;
+    color: #172033;
+}
+
+/* NAVIGATION BAR */
+header {
+    background: linear-gradient(100deg, #080f25, #142e57, #080f25);
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 5px 25px #0003;
+    border-bottom: 2px solid #36c9ff;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #62d6ff;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #62d6ff;
+    text-shadow: 0 0 12px #62d6ff;
+}
+
+/* HOME SECTION */
+.hero {
+    min-height: 90vh;
+    background:
+    radial-gradient(circle at 80% 20%, #1467a566, transparent 35%),
+    linear-gradient(130deg, #080f25, #102d53, #09172e);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 70px 10%;
+    color: white;
+    gap: 45px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border: 2px solid #38caff33;
+    border-radius: 50%;
+    right: -100px;
+    top: -100px;
+}
+
+.hero-text {
+    max-width: 570px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-text h3 {
+    color: #62d6ff;
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.hero-text h1 {
+    font-size: 48px;
+    margin: 18px 0;
+    line-height: 1.2;
+}
+
+.hero-text h2 {
+    font-size: 23px;
+}
+
+.hero-text p {
+    color: #d3deee;
+    line-height: 1.9;
+    margin: 22px 0 30px;
+}
+
+.hero-text span {
+    color: #62d6ff;
+}
+
+/* BUTTONS */
+.btn {
+    display: inline-block;
+    background: linear-gradient(120deg, #62d6ff, #249bdb);
+    color: #08172e;
+    padding: 13px 27px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 5px;
+    box-shadow: 0 5px 18px #36c9ff44;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    background: white;
+    box-shadow: 0 0 25px #62d6ff;
+}
+
+/* PROFILE PHOTO */
+.profile-img {
+    width: 310px;
+    height: 370px;
+    object-fit: cover;
+    object-position: center;
+    padding: 7px;
+    border-radius: 35px;
+    border: 3px solid #62d6ff;
+
+    background: linear-gradient(
+        135deg,
+        #62d6ff,
+        #1758a8,
+        #62d6ff
+    );
+
+    box-shadow:
+        0 0 15px #62d6ff,
+        0 0 35px #168fc288,
+        0 20px 50px #0008;
+
+    transition: .4s;
+    position: relative;
+    z-index: 2;
+}
+
+.profile-img:hover {
+    transform: scale(1.05) rotate(1deg);
+    box-shadow:
+        0 0 25px #62d6ff,
+        0 0 55px #168fc2;
+}
+
+/* COMMON SECTION */
+section {
+    padding: 85px 10%;
+    position: relative;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    color: #102448;
+    margin-bottom: 50px;
+    font-weight: 800;
+}
+
+.section-title span {
+    color: #168fc2;
+}
+
+/* ABOUT SECTION */
+#about {
+    background: linear-gradient(135deg, #ffffff, #e6f3ff);
+}
+
+.about {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    line-height: 2;
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    border-left: 5px solid #168fc2;
+    box-shadow: 0 10px 35px #10244815;
+}
+
+.about h3 {
+    color: #168fc2;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+/* EDUCATION SECTION */
+#education {
+    background: linear-gradient(135deg, #dceeff, #f5f9ff);
+}
+
+/* CARD CONTAINER */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+/* CARDS */
+.card {
+    background: linear-gradient(145deg, #ffffff, #f0f7ff);
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid #d0e8f7;
+    border-bottom: 4px solid #168fc2;
+    box-shadow: 0 8px 25px #10244812;
+    transition: .35s;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: #62d6ff18;
+    border-radius: 50%;
+    right: -35px;
+    top: -35px;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: #36bfff;
+    box-shadow: 0 15px 35px #168fc244;
+}
+
+.card h3 {
+    color: #147db1;
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+.card p {
+    line-height: 1.8;
+    color: #566176;
+}
+
+/* SKILLS SECTION */
+#skills {
+    background: linear-gradient(135deg, #ffffff, #e8f4ff);
+}
+
+/* EXACTLY 4 SKILLS IN FIRST ROW AND 3 IN SECOND */
+#skills .card-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+/* PROJECTS SECTION */
+#projects {
+    background: linear-gradient(135deg, #dceeff, #f5f9ff);
+}
+
+/* CONTACT SECTION */
+.contact {
+    background:
+    radial-gradient(circle at top right, #17669a66, transparent 35%),
+    linear-gradient(120deg, #080f25, #142e57);
+
+    color: white;
+    text-align: center;
+    border-top: 3px solid #36c9ff;
+}
+
+.contact h2 {
+    color: #62d6ff;
+    font-size: 34px;
+}
+
+.contact p {
+    margin: 20px;
+    color: #e0ebf9;
+}
+
+.contact a {
+    color: #62d6ff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.contact a:hover {
+    text-shadow: 0 0 12px #62d6ff;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    background: #050b19;
+    color: #b8c8dc;
+    padding: 25px;
+    border-top: 1px solid #168fc2;
+    line-height: 1.8;
+}
+
+/* TABLET RESPONSIVE DESIGN */
+@media(max-width: 900px) {
+
+    #skills .card-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+@media(max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 55px 7%;
+    }
+
+    .hero-text h1 {
+        font-size: 34px;
+    }
+
+    .hero-text h2 {
+        font-size: 19px;
+    }
+
+    .profile-img {
+        width: 235px;
+        height: 280px;
+    }
+
+    .about {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    section {
+        padding: 60px 7%;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+}
+
+/* SMALL MOBILE */
+@media(max-width: 500px) {
+
+    #skills .card-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+
+    <div class="logo">MY PORTFOLIO</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+
+<!-- HOME SECTION -->
+<div class="hero" id="home">
+
+    <div class="hero-text">
+
+        <h3>HELLO, WELCOME TO MY PORTFOLIO</h3>
+
+        <h1>
+            I'm <span>RAJESHWOR MOIRANGTHEM</span>
+        </h1>
+
+        <h2>Computer Science Engineering Student</h2>
+
+        <p>
+            I am a passionate student interested in technology,
+            programming and web development. I enjoy learning
+            new skills and developing creative projects.
+
+            My goal is to become a successful software
+            professional and contribute to the world of technology.
+        </p>
+
+        <a href="#about" class="btn">Explore More</a>
+
+        <a href="#contact" class="btn">Contact Me</a>
+
+    </div>
+
+    <!-- PROFILE PHOTO -->
+    <img
+        src="DSC_0298_2.JPG"
+        alt="Rajeshwor Profile Photo"
+        class="profile-img"
+    >
+
+</div>
+
+
+<!-- ABOUT SECTION -->
+<section id="about">
+
+    <h2 class="section-title">
+        About <span>Me</span>
+    </h2>
+
+    <div class="about">
+
+        <div>
+
+            <h3>Who Am I?</h3>
+
+            <p>
+                My name is RAJESHWOR MOIRANGTHEM.
+
+                I am a Computer Science Engineering student
+                at Manipur Institute of Technology,
+                Manipur University.
+
+                I am interested in computer programming,
+                web development, database management and
+                modern technologies.
+
+                My goal is to improve my technical knowledge,
+                develop practical skills and become a successful
+                software professional.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EDUCATION SECTION -->
+<section id="education">
+
+    <h2 class="section-title">
+        My <span>Education</span>
+    </h2>
+
+    <div class="card-container">
+
+        <div class="card">
+
+            <h3>Graduation</h3>
+
+            <p>Bachelor of Engineering</p>
+            <p>Computer Science and Engineering</p>
+            <p>Manipur Institute of Technology</p>
+            <p>Manipur University</p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Secondary Education</h3>
+
+            <p>School: R.M. SCHOOL</p>
+            <p>Year: 2021</p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Higher Secondary</h3>
+
+            <p>School: MILLENNIUM INSTITUTE OF SCIENCES</p>
+            <p>Stream: Science</p>
+            <p>Year: 2023</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SKILLS SECTION -->
+<section id="skills">
+
+    <h2 class="section-title">
+        My <span>Skills</span>
+    </h2>
+
+    <div class="card-container">
+
+        <!-- FIRST ROW: 4 SKILLS -->
+
+        <div class="card">
+            <h3>HTML</h3>
+            <p>Web page structure and development.</p>
+        </div>
+
+        <div class="card">
+            <h3>CSS</h3>
+            <p>Website styling and responsive design.</p>
+        </div>
+
+        <div class="card">
+            <h3>C Programming</h3>
+            <p>Programming fundamentals and problem-solving.</p>
+        </div>
+
+        <div class="card">
+            <h3>C++ Programming</h3>
+            <p>Object-oriented programming, data structures
+            and problem-solving.</p>
+        </div>
+
+        <!-- SECOND ROW: 3 SKILLS -->
+
+        <div class="card">
+            <h3>Python</h3>
+            <p>Programming and problem-solving.</p>
+        </div>
+
+        <div class="card">
+            <h3>JavaScript</h3>
+            <p>Interactive web development.</p>
+        </div>
+
+        <div class="card">
+            <h3>DBMS</h3>
+            <p>Database concepts and SQL.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECTS SECTION -->
+<section id="projects">
+
+    <h2 class="section-title">
+        My <span>Projects</span>
+    </h2>
+
+    <div class="card-container">
+
+        <div class="card">
+
+            <h3>Student Portfolio Website</h3>
+
+            <p>
+                A personal portfolio website developed
+                 to showcase my
+                academic profile and skills.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Library Management System</h3>
+
+            <p>
+                A project for managing library records,
+                books and student information.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Python Programming</h3>
+
+            <p>
+                Basic Python programs and
+                problem-solving projects.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT SECTION -->
+<section class="contact" id="contact">
+
+    <h2>Contact Me</h2>
+
+    <p>
+        Email: rajeshwormoiranghthem@gmail.com
+    </p>
+
+    <p>
+        Phone: +91 9366518491
+    </p>
+
+    <p>
+        Location: Kumbi Thong Leikai, Manipur, India
+    </p>
+
+    <p>
+        <a href="mailto:rajeshwormoiranghthem@gmail.com">
+            Send Me an Email
+        </a>
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <p>
+        © 2026 Rajeshwor Moirangthem | Student Portfolio
+    </p>
+
+    <p>
+        Designed with HTML, CSS and JavaScript
+    </p>
+
+</footer>
+
+</body>
+</html>
